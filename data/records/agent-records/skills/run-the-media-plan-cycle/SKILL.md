@@ -1,14 +1,15 @@
 ---
 name: run-the-media-plan-cycle
-description: Runbook for the end-to-end cycle that takes one media plan to Google Flow orders and to a deterministic render, with the checks between steps, the stop points that need a person, and how to roll back. Use when taking a media plan through to Google Flow orders and a render.
+description: "Follow a media plan through Google Flow production and check the result. Use when taking a media plan through to Google Flow orders and a render."
 ---
+
 # Run the media plan cycle (runbook)
 
 > Form gap: there is no runbook form yet (a norm-triggered sequence that composes skills). This
 > instance is written as a `process` skill, the closest existing shape. See the system-debt record
 > `no-runbook-form-for-norm-triggered-skill-sequences`.
 
-**Office:** media plan steward (proposed in this section; no incumbent established). **Duty:** compile media plans for every renderer.
+**Office:** media plan steward (proposed in this section. No incumbent established). **Duty:** compile media plans for every renderer.
 **Trigger (norm):** whenever a source document (a script, a lesson report, a research paper such as a
 Climate Place-By-Place paper) is to become a video, or an existing plan changes. A plan's content
 address (`planId`) identifies the admitted content. Pure recompilation is replayable; preventing repeated
@@ -40,7 +41,7 @@ Step 5 is a separate, explicit act: preparing orders spends nothing, queueing wr
   Only then read `warnings`; no `GENERATIVE_TEXT_REQUEST` remains unaddressed for a text-bearing graphic.
   A warning-driven plan change requires recompilation and a new successful audit. Never hand an unaudited
   or failed receipt to a renderer or queue.
-- Also after 3: compare the full selected URL/DOI/NI against visible end-card text, and verify the required paper locator really appears. Whole-receipt replay proves consistency, not that an independently required source or consumer invariant was modeled correctly. A closure, locator or migration defect returns to the governing requirements and architecture before another implementation; do not accumulate one-string patches.
+- Also after 3: compare the full selected URL/DOI/NI against visible end-card text, and verify the required paper locator really appears. Whole-receipt replay proves consistency, not that an independently required source or consumer invariant was modeled correctly. A closure, locator or migration defect returns to the governing requirements and architecture before another implementation. Do not accumulate one-string patches.
 - After 4a: `status` is `PREPARED_NOT_QUEUED_NOT_SUBMITTED`; `estimate.units` is within the ceiling the person set. `HELD_CREDIT_CEILING` is a stop, not a trim.
 - After 4b: every check in `render-receipt.json` is `ok`; verify admitted asset bytes/roles, complete locator visibility and source shot/beat/timeline associations against the actual rendered receiver, not just compiler self-replay.
 - Before 5: the person has said to queue. A runbook never queues on its own.
@@ -50,7 +51,7 @@ Step 5 is a separate, explicit act: preparing orders spends nothing, queueing wr
 - Steps 1-4 write only into the working directory: delete it.
 - Step 5: remove the queued file from `orders/pending` before the next `flow-generate --queue` run
   claims it (it names the plan: `...-plan-<plan-slug>.jsonl`). After a claim, the orders are Flow's,
-  and the allowance ledger records any spend; do not edit the journal.
+  and the allowance ledger records any spend. Do not edit the journal.
 - A plan fix is a new plan (new `planId`); generations already journaled for unchanged prompts are
   reused through `--completions` only with compatible video evidence (text-to-video, video/mp4,
   positive bytes, NI identities and exact aspect). Missing or conflicting evidence never suppresses an order.
