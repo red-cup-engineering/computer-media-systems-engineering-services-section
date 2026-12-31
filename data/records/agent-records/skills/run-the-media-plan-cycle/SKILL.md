@@ -9,12 +9,14 @@ description: "Follow a media plan through Google Flow production and check the r
 > instance is written as a `process` skill, the closest existing shape. See the system-debt record
 > `no-runbook-form-for-norm-triggered-skill-sequences`.
 
-**Office:** media plan steward (proposed in this section. No incumbent established). **Duty:** compile media plans for every renderer.
-**Trigger (norm):** whenever a source document (a script, a lesson report, a research paper such as a
-Climate Place-By-Place paper) is to become a video, or an existing plan changes. A plan's content
-address (`planId`) identifies the admitted content. Pure recompilation is replayable; preventing repeated
-external ordering or rendering effects remains the relevant consumer's responsibility, not a guarantee
-of this process skill or of the plan identity alone.
+**Office:** media plan steward (proposed in this section.
+No incumbent established).
+**Duty:** compile media plans for every renderer.
+**Trigger (norm):**
+whenever a source document (a script, a lesson report, a research paper such as a Climate Place-By-Place paper) is to become a video, or an existing plan changes.
+A plan's content address (`planId`) identifies the admitted content.
+Pure recompilation is replayable;
+preventing repeated external ordering or rendering effects remains the relevant consumer's responsibility, not a guarantee of this process skill or of the plan identity alone.
 
 ## Skills composed, in order
 
@@ -29,9 +31,10 @@ of this process skill or of the plan identity alone.
 | 6 | Review the render and any Flow clips | independent reviewer | judgment (person) | outputs | review record |
 | 7 | Publish | *(out of scope: youtube / google-drive sections)* | person-authorized | description, captions, end card from the receipt | publication receipt |
 
-Steps 4a and 4b are independent and may run in parallel; both consume the same `media-plan.admitted.json`.
-Step 5 is a separate, explicit act: preparing orders spends nothing, queueing writes a file, and only
-`flow-generate --queue` (its allowance, pacing and circuit breaker) can spend credits.
+Steps 4a and 4b are independent and may run in parallel;
+both consume the same `media-plan.admitted.json`.
+Step 5 is a separate, explicit act:
+preparing orders spends nothing, queueing writes a file, and only `flow-generate --queue` (its allowance, pacing and circuit breaker) can spend credits.
 
 ## Checks between steps
 
@@ -52,19 +55,24 @@ Step 5 is a separate, explicit act: preparing orders spends nothing, queueing wr
 - Step 5: remove the queued file from `orders/pending` before the next `flow-generate --queue` run
   claims it (it names the plan: `...-plan-<plan-slug>.jsonl`). After a claim, the orders are Flow's,
   and the allowance ledger records any spend. Do not edit the journal.
-- A plan fix is a new plan (new `planId`); generations already journaled for unchanged prompts are
-  reused through `--completions` only with compatible video evidence (text-to-video, video/mp4,
-  positive bytes, NI identities and exact aspect). Missing or conflicting evidence never suppresses an order.
+- A plan fix is a new plan (new `planId`);
+  generations already journaled for unchanged prompts are reused through `--completions` only with compatible video evidence (text-to-video, video/mp4,
+  positive bytes, NI identities and exact aspect).
+  Missing or conflicting evidence never suppresses an order.
 
 ## Stop points that need a person
 
-Plan authorship sign-off for rights and source claims; the credit ceiling; queueing; review of any
-generated or rendered media; publication to any channel.
+Plan authorship sign-off for rights and source claims;
+the credit ceiling;
+queueing;
+review of any generated or rendered media;
+publication to any channel.
 
 ## Current receiving limits
 
 `procedural-previs/1` accepts 9:16, at most 100 output shots including the collision-safe end card,
-5 cast and 12 dialogue lines per shot, and one frame asset per shot. These are target-specific
-refusals, not restrictions on the shared plan or Flow. Passing source tests does not close the
-existing music-forwarding, consumer frozen-lock/test-enrollment, supplier publication, toolchain,
-installation or independent render-receiving obligations. The eleven system debts remain open.
+5 cast and 12 dialogue lines per shot, and one frame asset per shot.
+These are target-specific refusals, not restrictions on the shared plan or Flow.
+Passing source tests does not close the existing music-forwarding, consumer frozen-lock/test-enrollment, supplier publication, toolchain,
+installation or independent render-receiving obligations.
+The eleven system debts remain open.
